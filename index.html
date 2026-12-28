@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027! ✨</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="./three.min.js"></script>
+  <script src="./OrbitControls.js"></script>
+  <meta property="og:title" content="Happy New Year 2027! ✨" />
+  <meta property="og:description" content="Tap to open your 3D rooftop party wish 🎆" />
+</head>
+<body>
+
+  <div id="canvas-container"></div>
+
+  <div id="greeting-card">
+    <div id="greeting-title">Happy New Year 2027! ✨</div>
+    <div id="greeting-msg">Wishing you an unforgettable year filled with joy & new adventures!</div>
+    <div id="greeting-from">— From Nishant</div>
+  </div>
+
+  <button id="menu-toggle" aria-label="Controls">⚙️</button>
+  <div id="controls-panel" class="hidden">
+    <button class="ctrl-btn" id="btn-camera">🎥 View <span class="badge" id="lbl-camera">Auto Orbit</span></button>
+    <button class="ctrl-btn" id="btn-fireworks">🎆 Fireworks <span class="badge" id="lbl-fireworks">Grand</span></button>
+    <button class="ctrl-btn" id="btn-snow">❄️ Snowfall <span class="badge" id="lbl-snow">On</span></button>
+    <button class="ctrl-btn" id="btn-santa">🎅 Santa <span class="badge" id="lbl-santa">On</span></button>
+    <button class="ctrl-btn" id="btn-burst">🚀 Mega Firework Show</button>
+    <button class="ctrl-btn" id="btn-sky">🌌 Sky Mood <span class="badge" id="lbl-sky">Midnight</span></button>
+    <button class="ctrl-btn" id="btn-music">🎶 Party Music <span class="badge" id="lbl-music">Off</span></button>
+    <button class="ctrl-btn" id="btn-sfx">💥 Firework SFX <span class="badge" id="lbl-sfx">Off</span></button>
+  </div>
+
+  <div id="hint-toast">🕹️ Walk • 👆 Drag sky to look</div>
+  <div id="joystick-zone"><div id="joystick-knob"></div></div>
+
+  <div id="quick-actions">
+    <button class="fab-btn" id="btn-dance" title="Dance">💃</button>
+    <button class="fab-btn" id="btn-confetti" title="Confetti">🎉</button>
+    <button class="fab-btn" id="btn-wish" title="Fortune">🔮</button>
+    <button class="fab-btn" id="btn-lantern" title="Release Sky Lantern">🏮</button>
+    <button class="fab-btn" id="btn-share" title="Send to a Friend">🎁</button>
+  </div>
+
+  <div id="countdown"></div>
+  <div id="toast"></div>
+  <div id="views"><button data-v="0" class="active">🔄 Auto</button><button data-v="1">👁️ First</button><button data-v="3">🌐 Orbit</button><button data-v="4">🛷 Santa</button></div>
+  <div id="welcome"><button id="btn-enter">🎉 Tap to join the party</button></div>
+
+  <div id="share-modal">
+    <div class="modal-box">
+      <h3>🎁 Send Custom Wish</h3>
+      <p>Enter your friend's name to create a personalized 3D rooftop link for WhatsApp:</p>
+      <input type="text" id="friend-name-input" placeholder="e.g. Rohan" maxlength="25" />
+      <div class="modal-actions">
+        <button class="btn-wa" id="btn-wa-send">WhatsApp</button>
+        <button class="btn-copy" id="btn-copy-link">Copy Link</button>
+      </div>
+      <button class="btn-close" id="btn-close-modal">Close</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
