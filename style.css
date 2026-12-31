@@ -334,3 +334,7 @@ body, html {
 #hint-toast { bottom: 270px; }
 #welcome { flex-direction: column; gap: 16px; }
 #btn-welcome-wish { min-height: 54px; padding: 14px 24px; border: 2px solid #fde047; border-radius: 40px; background: #170f2e; color: #fff; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+
+/* Small wish button at the bottom, between joystick and round buttons */
+#btn-share { bottom: 64px; left: calc(50% + 32px); min-height: 44px; padding: 8px 14px; font-size: .85rem; border-width: 1.5px; box-shadow: 0 0 10px rgba(244, 114, 182, .6); }
+#hint-toast { bottom: 196px; }
