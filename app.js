@@ -45,7 +45,7 @@ const controls = setupControls(
   renderer.domElement,
   () => cameraModes[camIdx],
   (dyaw, dpitch) => {
-    yaw -= dyaw;
+    yaw += dyaw;
     pitch = Math.max(-0.35, Math.min(0.65, pitch + dpitch));
   }
 );
