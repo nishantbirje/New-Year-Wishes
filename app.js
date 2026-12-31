@@ -128,6 +128,7 @@ document.getElementById('btn-wa-send').addEventListener('click', () => {
 
 const on = (id, fn) => document.getElementById(id).addEventListener('click', fn);
 const label = (id, v) => { document.getElementById(id).textContent = v ? 'On' : 'Off'; };
+on('btn-welcome-wish', () => modal.classList.add('open'));
 on('btn-preview', () => {
   modal.classList.remove('open');
   showWish(document.getElementById('friend-name-input').value.trim());
@@ -170,7 +171,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   else world.launchFirework();
 });
 
-document.getElementById('friend-name-input').addEventListener('input', (e) => world.drawSign(e.target.value.trim()));
+document.getElementById('friend-name-input').addEventListener('input', (e) => { const v = e.target.value.trim(); world.drawSign(v); world.drawTag(v); });
 
 const clock = new THREE.Clock();
 let fwTimer = 0;

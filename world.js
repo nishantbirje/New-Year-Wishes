@@ -139,6 +139,25 @@ export function createWorld(scene) {
   player.rotation.y = Math.PI;
   scene.add(player);
 
+  // name tag floating above your character
+  const tagCanvas = document.createElement('canvas');
+  tagCanvas.width = 512; tagCanvas.height = 128;
+  const tc = tagCanvas.getContext('2d');
+  const tagTex = new THREE.CanvasTexture(tagCanvas);
+  const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex, depthTest: false }));
+  tag.scale.set(2.4, 0.6, 1); tag.position.y = 2.7;
+  player.add(tag);
+  const drawTag = (name) => {
+    tag.visible = !!name;
+    tc.clearRect(0, 0, 512, 128);
+    tc.fillStyle = '#db2777'; tc.fillRect(0, 8, 512, 112);
+    tc.strokeStyle = '#fde047'; tc.lineWidth = 8; tc.strokeRect(4, 12, 504, 104);
+    tc.fillStyle = '#fff'; tc.font = 'bold 68px sans-serif';
+    tc.textAlign = 'center'; tc.textBaseline = 'middle'; tc.fillText(name, 256, 66, 480);
+    tagTex.needsUpdate = true;
+  };
+  drawTag((new URLSearchParams(location.search).get('to') || '').slice(0, 25));
+
   const lanterns = [];
   const spawnLantern = (x = (Math.random() - 0.5) * 10, z = (Math.random() - 0.5) * 10) => {
     const group = new THREE.Group();
@@ -184,5 +203,5 @@ export function createWorld(scene) {
     partyAudio.playFireworkPop();
   };
 
-  return { drawSign, skyMoods, hemiLight, neonLight, player, lanterns, spawnLantern, fireworks, launchFirework };
+  return { drawTag, drawSign, skyMoods, hemiLight, neonLight, player, lanterns, spawnLantern, fireworks, launchFirework };
 }
