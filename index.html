@@ -17,10 +17,10 @@
   <div id="greeting-card">
     <div id="greeting-title">Happy New Year 2027! ✨</div>
     <div id="greeting-msg">Wishing you an unforgettable year filled with joy & new adventures!</div>
-    <div id="greeting-from">— From Nishant</div>
+    <div id="greeting-from">Wishes by Nishant Birje</div>
   </div>
 
-  <button id="menu-toggle" aria-label="Controls">⚙️</button>
+  <button id="menu-toggle" aria-label="Open party fun menu" aria-expanded="false"><span class="orb-icon">🎊</span><span class="orb-label">Tap for fun</span></button>
   <div id="controls-panel" class="hidden">
     <button class="ctrl-btn" id="btn-camera">🎥 View <span class="badge" id="lbl-camera">Auto Orbit</span></button>
     <button class="ctrl-btn" id="btn-fireworks">🎆 Fireworks <span class="badge" id="lbl-fireworks">Grand</span></button>
@@ -40,9 +40,10 @@
     <button class="fab-btn" id="btn-confetti" title="Confetti">🎉</button>
     <button class="fab-btn" id="btn-wish" title="Fortune">🔮</button>
     <button class="fab-btn" id="btn-lantern" title="Release Sky Lantern">🏮</button>
-    <button class="fab-btn" id="btn-share" title="Send to a Friend">🎁</button>
   </div>
 
+  <button id="btn-share">🎁 Wish a friend</button>
+  <canvas id="wish-sky"></canvas>
   <div id="countdown"></div>
   <div id="toast"></div>
   <div id="views"><button data-v="0" class="active">🔄 Auto</button><button data-v="1">👁️ First</button><button data-v="3">🌐 Orbit</button><button data-v="4">🛷 Santa</button></div>
@@ -53,6 +54,7 @@
       <h3>🎁 Send Custom Wish</h3>
       <p>Enter your friend's name to create a personalized 3D rooftop link for WhatsApp:</p>
       <input type="text" id="friend-name-input" placeholder="e.g. Rohan" maxlength="25" />
+      <button id="btn-preview">🎆 Show it in fireworks</button>
       <div class="modal-actions">
         <button class="btn-wa" id="btn-wa-send">WhatsApp</button>
         <button class="btn-copy" id="btn-copy-link">Copy Link</button>

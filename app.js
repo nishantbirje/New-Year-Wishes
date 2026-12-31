@@ -1,4 +1,5 @@
 import { partyAudio } from './audio.js';
+import { showWish } from './textfw.js';
 import { createWorld } from './world.js';
 import { setupControls } from './controls.js';
 import { createParty, pose } from './party.js';
@@ -50,7 +51,11 @@ const controls = setupControls(
 );
 
 document.getElementById('menu-toggle').addEventListener('click', () => {
-  document.getElementById('controls-panel').classList.toggle('hidden');
+  const closed = document.getElementById('controls-panel').classList.toggle('hidden');
+  const btn = document.getElementById('menu-toggle');
+  btn.setAttribute('aria-expanded', String(!closed));
+  btn.querySelector('.orb-icon').textContent = closed ? '🎊' : '✖';
+  btn.querySelector('.orb-label').textContent = closed ? 'Tap for fun' : 'Close';
 });
 
 function setView(i) {
@@ -116,24 +121,30 @@ document.getElementById('btn-wa-send').addEventListener('click', () => {
   const nameVal = document.getElementById('friend-name-input').value.trim();
   const url = buildCustomUrl();
   const text = nameVal
-    ? `Hey ${nameVal}! ✨ I made an interactive 3D New Year 2027 rooftop party wish for you — walk around & launch fireworks here: ${url}`
-    : `Happy New Year 2027! ✨ Walk around my interactive 3D rooftop party wish here: ${url}`;
+    ? `Hey ${nameVal}! ✨ I made an interactive 3D New Year 2027 rooftop party wish for you — walk around & launch fireworks here: ${url}\n\nWishes by Nishant Birje`
+    : `Happy New Year 2027! ✨ Walk around my interactive 3D rooftop party wish here: ${url}\n\nWishes by Nishant Birje`;
   window.open('https://' + 'wa.me/?text=' + encodeURIComponent(text), '_blank');
 });
 
 const on = (id, fn) => document.getElementById(id).addEventListener('click', fn);
 const label = (id, v) => { document.getElementById(id).textContent = v ? 'On' : 'Off'; };
+on('btn-preview', () => {
+  modal.classList.remove('open');
+  showWish(document.getElementById('friend-name-input').value.trim());
+  for (let i = 0; i < 8; i++) setTimeout(world.launchFirework, i * 150);
+});
 on('btn-snow', () => { party.snow.visible = !party.snow.visible; label('lbl-snow', party.snow.visible); });
 on('btn-santa', () => { party.santa.visible = !party.santa.visible; label('lbl-santa', party.santa.visible); });
 on('btn-dance', () => { dancing = !dancing; });
 on('btn-confetti', () => party.confetti(world.player.position.x, world.player.position.z));
-on('btn-burst', () => { for (let i = 0; i < 8; i++) setTimeout(world.launchFirework, i * 150); });
+on('btn-burst', () => { showWish(friendName); for (let i = 0; i < 8; i++) setTimeout(world.launchFirework, i * 150); });
 on('btn-enter', () => {
   document.getElementById('welcome').remove();
   if (!partyAudio.musicEnabled) partyAudio.toggleMusic();
   if (!partyAudio.sfxEnabled) partyAudio.toggleSfx();
   label('lbl-music', true); label('lbl-sfx', true);
   party.confetti(0, 2);
+  showWish(friendName);
 });
 const tick = () => {
   const diff = new Date(2027, 0, 1) - Date.now(), s = Math.floor(Math.abs(diff) / 1000);
@@ -159,19 +170,6 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   else world.launchFirework();
 });
 
-// Only the owner sees the share button: open the page with #owner at the end
-const OWNER_3305b985163a4d47113f0aca67703a56e4824b80f77bb9929781557ef0e5f496 = '3305b985163a4d47113f0aca67703a56e4824b80f77bb9929781557ef0e5f496';
-const shareBtn = document.getElementById('btn-share');
-shareBtn.style.display = 'none';
-async function checkOwner() {
-  if (location.hash !== '#owner') return;
-  const bytes = new TextEncoder().encode(prompt('Owner passcode') || '');
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  if (hex === OWNER_3305b985163a4d47113f0aca67703a56e4824b80f77bb9929781557ef0e5f496) shareBtn.style.display = '';
-}
-checkOwner();
-window.addEventListener('hashchange', checkOwner);
 document.getElementById('friend-name-input').addEventListener('input', (e) => world.drawSign(e.target.value.trim()));
 
 const clock = new THREE.Clock();

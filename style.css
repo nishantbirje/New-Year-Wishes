@@ -291,3 +291,31 @@ body, html {
 #views button { background: rgba(15,23,42,.7); color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; padding: 6px 10px; font-size: .75rem; }
 #views button.active { background: #7c3aed; }
 #toast { position: fixed; top: 34%; left: 20px; right: 20px; z-index: 12; text-align: center; font-weight: 700; text-shadow: 0 2px 8px #000; pointer-events: none; }
+
+/* Bigger, easier-to-tap options */
+.modal-box input { user-select: text; -webkit-user-select: text; font-size: 1rem; }
+#greeting-card { right: 98px; }
+#greeting-from { font-size: .85rem; color: #fde047; font-style: normal; font-weight: 700; }
+.fab-btn { width: 60px; height: 60px; font-size: 1.7rem; }
+#views { top: 150px; gap: 8px; }
+#views button { min-height: 44px; padding: 10px 16px; font-size: .92rem; cursor: pointer; }
+#controls-panel { top: 112px; width: 280px; max-height: calc(100% - 126px); gap: 10px; }
+.ctrl-btn { min-height: 54px; flex-shrink: 0; font-size: 1rem; padding: 12px 14px; }
+.badge { font-size: .85rem; padding: 4px 9px; }
+.modal-actions button, .btn-close { min-height: 48px; font-size: .95rem; }
+#hint-toast { bottom: 232px; }
+
+/* Corner toggle: a glowing party orb instead of a settings gear */
+#menu-toggle { width: 70px; height: 70px; border: 0; background: none; box-shadow: none; flex-direction: column; isolation: isolate; font-size: 1.8rem; }
+#menu-toggle::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: 50%; background: conic-gradient(#fde047, #f472b6, #7c3aed, #38bdf8, #fde047); box-shadow: 0 0 22px #f472b6; animation: spin 3s linear infinite; }
+#menu-toggle::after { content: ""; position: absolute; inset: 4px; z-index: -1; border-radius: 50%; background: #170f2e; }
+#menu-toggle .orb-icon { animation: wiggle 2s ease-in-out infinite; }
+#menu-toggle .orb-label { position: absolute; top: 74px; white-space: nowrap; font-size: .75rem; font-weight: 800; background: #db2777; padding: 3px 9px; border-radius: 12px; }
+
+#btn-share { position: fixed; bottom: 164px; left: 50%; transform: translateX(-50%); z-index: 16; min-height: 54px; padding: 12px 20px; white-space: nowrap; border: 2px solid #fde047; border-radius: 30px; background: linear-gradient(90deg, #db2777, #7c3aed); color: #fff; font-size: 1rem; font-weight: 800; box-shadow: 0 0 20px rgba(244, 114, 182, .7); cursor: pointer; }
+#btn-preview { width: 100%; min-height: 48px; margin-bottom: 8px; border: 0; border-radius: 10px; background: #fde047; color: #1f1300; font-weight: 800; font-size: .95rem; cursor: pointer; }
+#wish-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 24; pointer-events: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes wiggle { 0%, 70%, 100% { transform: rotate(0) scale(1); } 80% { transform: rotate(-18deg) scale(1.2); } 90% { transform: rotate(18deg) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { #menu-toggle::before, #menu-toggle .orb-icon { animation: none; } }
